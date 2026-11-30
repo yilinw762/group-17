@@ -1,0 +1,10 @@
+model,parameters,MAE,RMSE,R2,n
+Linear Regression,default,2.7610684315927396,5.545354033332776,0.4192146912487116,609
+Random Forest,"{'regressor__n_estimators': 300, 'regressor__max_features': 1.0, 'regressor__min_samples_leaf': 3}",1.1519618922571893,2.8468498223695837,0.8469313748630004,609
+Random Forest,"{'regressor__n_estimators': 300, 'regressor__max_features': 1.0, 'regressor__min_samples_leaf': 1}",1.1142692470519666,2.868053183048832,0.8446427709787795,609
+Random Forest,"{'regressor__n_estimators': 300, 'regressor__max_features': 0.7, 'regressor__min_samples_leaf': 1}",1.139048501563794,3.081197120120592,0.8206935003914657,609
+Random Forest,"{'regressor__n_estimators': 300, 'regressor__max_features': 0.7, 'regressor__min_samples_leaf': 3}",1.1903305001347042,3.09231923127505,0.8193966887522978,609
+Ridge Regression,{'regressor__alpha': 0.1},2.76104537569416,5.545371388691906,0.4192110558619273,609
+Ridge Regression,{'regressor__alpha': 1.0},2.7608379188320185,5.545527715506873,0.41917830993412897,609
+Ridge Regression,{'regressor__alpha': 10.0},2.758767915588795,5.5471034005138256,0.4188481981412444,609
+Ridge Regression,{'regressor__alpha': 100.0},2.7421946855939074,5.5638371375826,0.4153366321844325,609

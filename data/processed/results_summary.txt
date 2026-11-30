@@ -1,0 +1,31 @@
+Project: Predicting Next-Year National CO2 Emissions
+Question: How accurately can economic and energy indicators in year t
+predict a country's CO2 emissions per capita in year t+1?
+
+Data:
+- Source: World Bank World Development Indicators API
+- Predictor years: 2000–2019
+- Target years: 2001–2020
+- Countries in modeling data: 203
+- Modeling rows with observed target: 4060
+
+Evaluation:
+- Train predictor years: 2000–2014
+- Validation predictor years: 2015–2017
+- Test predictor years: 2018–2019
+- Metrics: MAE, RMSE, and R-squared
+- Imputation was performed inside model pipelines and fit using training data only.
+
+Held-out test results:
+- Linear Regression: MAE=2.805, RMSE=5.666, R2=0.399
+- Ridge Regression: MAE=2.805, RMSE=5.666, R2=0.399
+- Random Forest: MAE=0.843, RMSE=2.277, R2=0.903
+- Persistence benchmark: MAE=0.309, RMSE=0.660, R2=0.992
+- Lowest test RMSE: Persistence Benchmark (RMSE=0.660)
+
+Interpretation and limitations to address:
+- State whether the best model improves on the persistence benchmark.
+- Results describe predictive performance, not causal effects.
+- Explain missing indicator coverage and the limited number of years.
+- Note that World Bank values may be revised and that country-year observations
+  are not fully independent.

@@ -1,0 +1,19 @@
+model,feature,value,measure
+Linear Regression,gdp_pc,2.4671231735191292,standardized_coefficient
+Linear Regression,fossil_pct,-0.022030316410807396,standardized_coefficient
+Linear Regression,renewable_pct,-2.3104866758404974,standardized_coefficient
+Linear Regression,energy_intensity,2.8495102072951277,standardized_coefficient
+Linear Regression,industry_pct,1.2846876222669241,standardized_coefficient
+Linear Regression,urban_pct,1.1129575212000238,standardized_coefficient
+Ridge Regression,gdp_pc,2.4670365405967987,standardized_coefficient
+Ridge Regression,fossil_pct,-0.021982005965786946,standardized_coefficient
+Ridge Regression,renewable_pct,-2.31037415365577,standardized_coefficient
+Ridge Regression,energy_intensity,2.8494019148986482,standardized_coefficient
+Ridge Regression,industry_pct,1.2846619095131586,standardized_coefficient
+Ridge Regression,urban_pct,1.1130106324556168,standardized_coefficient
+Random Forest,gdp_pc,0.3403142209336104,feature_importance
+Random Forest,fossil_pct,0.021010179816197065,feature_importance
+Random Forest,renewable_pct,0.13930165021748442,feature_importance
+Random Forest,energy_intensity,0.27813328232377443,feature_importance
+Random Forest,industry_pct,0.18803770148244445,feature_importance
+Random Forest,urban_pct,0.03320296522648922,feature_importance
