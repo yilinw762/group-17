@@ -1,44 +1,50 @@
-# DS 3001 Semester Project
+# Predicting National CO₂ Emissions from WDI
 
-Fork this repository once for your team and use the fork as the single record of your semester project.
+**DS 3001 semester project** | World Bank original-source data; no Kaggle data.
 
-## Project information
+## Research question
+How accurately can economic and energy indicators from year `t` predict a country’s CO₂ emissions per capita in year `t+1`?
 
-- **Project title:** Predicting National CO₂ Emissions Using Economic and Energy Indicators
-- **Team members:** Dylan Wang, Yipeng Cao, Lani Le
-- **Repository URL:** https://github.com/yilinw762/group-17
+## Quick start
 
-## Repository structure
-
-```text
-.
-├── README.md
-├── notebook.ipynb
-├── final_report.docx
-└── data/
-    └── README.md
+```bash
+cd project
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter notebook notebooks/final_analysis.ipynb
 ```
+Run **Kernel → Restart & Run All**. Internet access is required on the first run. Subsequent runs use cached CSVs. To refresh, delete the relevant CSV(s) under `data/raw/world_bank_indicators/`. The final notebook stores its figures in `figures/` and processed output in `data/processed/`.
 
-- `notebook.ipynb` is the primary notebook. It runs from beginning to end
-  and reproduce the results reported in `final_report.docx`.
-- `final_report.docx` is the required report template. Complete it without
-  changing the filename.
-- `data/` contains the data needed to reproduce the analysis or instructions
-  for obtaining data that cannot be included in the repository.
+## Indicator codes (World Bank WDI)
 
-## Getting started
+| Column | Code | Meaning |
+|---|---|---|
+| `co2_pc` | `EN.GHG.CO2.PC.CE.AR5` | CO₂ emissions per capita (excluding LULUCF) |
+| `gdp_pc` | `NY.GDP.PCAP.KD` | GDP per capita, constant currency |
+| `fossil_pct` | `EG.USE.COMM.FO.ZS` | Fossil fuel consumption (% total) |
+| `renewable_pct` | `EG.FEC.RNEW.ZS` | Renewables (% final consumption) |
+| `energy_intensity` | `EG.EGY.PRIM.PP.KD` | Primary energy intensity |
+| `industry_pct` | `NV.IND.TOTL.ZS` | Industry value added (% GDP) |
+| `urban_pct` | `SP.URB.TOTL.IN.ZS` | Urban population (%) |
 
-1. Fork this repository and clone your team's fork.
-2. Replace the project-information placeholders above and in `notebook.ipynb`.
-3. Add your data or complete access instructions in `data/README.md`.
-4. Develop the complete analysis in `notebook.ipynb` using regular,
-   descriptive Git commits.
-5. Complete `final_report.docx` from the included template and keep it in the
-   repository.
+Source: https://databank.worldbank.org/source/world-development-indicators  
+API: https://api.worldbank.org/v2/  
+Indicator definitions: https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5
 
-## Before submission
+## Data provenance and preparation
 
-- Restart the notebook kernel and run every cell from beginning to end.
-- Confirm that the report links to the repository, `notebook.ipynb`, and the
-  data or stable data-access instructions.
-- Confirm that all required project files are committed and pushed.
+1. Fetch each series separately from original World Bank API, using `source=2`, years 2000–2020, and explicit pagination.
+2. Fetch country metadata and remove regional/income aggregates.
+3. Check duplicates and invalid numeric/percentage values.
+4. Left-join individual indicator series on `(country_code, year)`.
+5. Shift the emissions measurement **one calendar year** using an explicit year-key join.
+6. Remove missing targets; retain missing predictors for training-only imputation.
+7. Compare chronological train (2000–2014), validation (2015–2017), and test (2018–2019) predictor years.
+
+## Outputs
+
+- `data/raw/world_bank_indicators/*.csv`: original downloaded series and country metadata.
+- `data/processed/modeling_dataset.csv`: full merged training table (including missing predictors).
+- `data/processed/test_metrics.csv` and `test_predictions.csv`: final held-out evaluation.
+- `figures/*.png`: EDA and final comparison charts.
